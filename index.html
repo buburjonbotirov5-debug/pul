@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Mening Jamg‘armam - Botirov Boburjon</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --accent: #f59e0b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(30, 41, 59, 0.9);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header-content {
+            flex: 1;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        header .author {
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-style: italic;
+        }
+
+        .lang-select {
+            background: #0f172a;
+            color: white;
+            border: 2px solid var(--primary);
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        main {
+            flex: 1;
+            max-width: 900px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        input {
+            padding: 10px;
+            background: #0f172a;
+            border: 1px solid var(--primary);
+            border-radius: 6px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .btn {
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: background 0.2s;
+            margin-top: 5px;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-reset {
+            background: #ef4444;
+        }
+
+        .btn-reset:hover {
+            background: #dc2626;
+        }
+
+        .piggy-bank {
+            font-size: 4rem;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .balance-box {
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px dashed var(--accent);
+        }
+
+        .balance-value {
+            font-size: 1.8rem;
+            color: var(--accent);
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #182234;
+            color: var(--text-muted);
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="width: 120px;"></div>
+        <div class="header-content">
+            <h1 id="main-heading">💰 Mening Jamg‘armam</h1>
+            <div class="author">Muallif: Botirov Boburjon</div>
+        </div>
+        <div>
+            <select id="langSelect" class="lang-select" onchange="changeLanguage()">
+                <option value="uz">🇺🇿 O'zbekcha</option>
+                <option value="ru">🇷🇺 Русский</option>
+                <option value="en">🇬🇧 English</option>
+            </select>
+        </div>
+    </header>
+
+    <main>
+        <!-- Pul qo'shish paneli -->
+        <div class="card">
+            <h2 id="card1-title">Kirim va Chiqim</h2>
+            
+            <div class="form-group">
+                <label id="lbl-amount" for="amount">Mablağ miqdori (so'm):</label>
+                <input type="number" id="amount" placeholder="Masalan: 10000">
+            </div>
+
+            <button class="btn" id="btn-add" onclick="addMoney()">Pul qo‘shish ➕</button>
+            <button class="btn btn-reset" id="btn-spend" onclick="spendMoney()">Harajat qilish ➖</button>
+            <button class="btn btn-reset" style="background:#64748b;" id="btn-reset" onclick="resetSavings()">Tozalash 🧹</button>
+        </div>
+
+        <!-- Jamg'arma holati -->
+        <div class="card">
+            <h2 id="card2-title">Mening Humdonim</h2>
+            <div class="piggy-bank">🪙 🐷</div>
+            
+            <div class="balance-box">
+                <div id="lbl-balance">Jami jamg'arma:</div>
+                <div class="balance-value" id="balance-display">0 so'm</div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; <span id="footer-text">Mening Jamg'armam O'yini. Muallif:</span> <strong>Botirov Boburjon</strong>
+    </footer>
+
+    <script>
+        let balance = 0;
+        let currentLang = 'uz';
+
+        const translations = {
+            uz: {
+                title: "Mening Jamg‘armam - Botirov Boburjon",
+                heading: "💰 Mening Jamg‘armam",
+                card1Title: "Kirim va Chiqim",
+                card2Title: "Mening Humdonim",
+                lblAmount: "Mablağ miqdori (so'm):",
+                btnAdd: "Pul qo‘shish ➕",
+                btnSpend: "Harajat qilish ➖",
+                btnReset: "Tozalash 🧹",
+                lblBalance: "Jami jamg'arma:",
+                currency: "so'm",
+                footer: "Mening Jamg'armam O'yini. Muallif:",
+                addedMsg: "qo'shildi!",
+                spentMsg: "sarflandi!",
+                clearedMsg: "Jamg'arma tozalandi",
+                invalidAmount: "Iltimos, to'g'ri miqdor kiriting!",
+                notEnough: "Humdonda buncha pul yo'q!",
+                speechLang: 'uz-UZ'
+            },
+            ru: {
+                title: "Мои Сбережения - Ботиров Бобуржон",
+                heading: "💰 Мои Сбережения",
+                card1Title: "Доходы и Расходы",
+                card2Title: "Моя Копилка",
+                lblAmount: "Сумма (сум):",
+                btnAdd: "Добавить деньги ➕",
+                btnSpend: "Потратить ➖",
+                btnReset: "Сбросить 🧹",
+                lblBalance: "Всего сбережений:",
+                currency: "сум",
+                footer: "Игра Мои Сбережения. Автор:",
+                addedMsg: "добавлено!",
+                spentMsg: "потрачено!",
+                clearedMsg: "Копилка очищена",
+                invalidAmount: "Пожалуйста, введите корректную сумму!",
+                notEnough: "В копилке недостаточно средств!",
+                speechLang: 'ru-RU'
+            },
+            en: {
+                title: "My Savings - Botirov Boburjon",
+                heading: "💰 My Savings",
+                card1Title: "Income & Expense",
+                card2Title: "My Piggy Bank",
+                lblAmount: "Amount (som):",
+                btnAdd: "Add Money ➕",
+                btnSpend: "Spend Money ➖",
+                btnReset: "Clear 🧹",
+                lblBalance: "Total Savings:",
+                currency: "som",
+                footer: "My Savings Game. Author:",
+                addedMsg: "added!",
+                spentMsg: "spent!",
+                clearedMsg: "Savings cleared",
+                invalidAmount: "Please enter a valid amount!",
+                notEnough: "Not enough money in the piggy bank!",
+                speechLang: 'en-US'
+            }
+        };
+
+        function gapir(matn) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const nutq = new SpeechSynthesisUtterance(matn);
+                nutq.lang = translations[currentLang].speechLang;
+                nutq.rate = 0.95;
+                window.speechSynthesis.speak(nutq);
+            }
+        }
+
+        function changeLanguage() {
+            currentLang = document.getElementById('langSelect').value;
+            const t = translations[currentLang];
+
+            document.getElementById('page-title').innerText = t.title;
+            document.getElementById('main-heading').innerText = t.heading;
+            document.getElementById('card1-title').innerText = t.card1Title;
+            document.getElementById('card2-title').innerText = t.card2Title;
+            document.getElementById('lbl-amount').innerText = t.lblAmount;
+            document.getElementById('btn-add').innerText = t.btnAdd;
+            document.getElementById('btn-spend').innerText = t.btnSpend;
+            document.getElementById('btn-reset').innerText = t.btnReset;
+            document.getElementById('lbl-balance').innerText = t.lblBalance;
+            document.getElementById('footer-text').innerText = t.footer;
+
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            const t = translations[currentLang];
+            document.getElementById('balance-display').innerText = `${balance} ${t.currency}`;
+        }
+
+        function addMoney() {
+            const t = translations[currentLang];
+            const val = parseFloat(document.getElementById('amount').value);
+            
+            if (isNaN(val) || val <= 0) {
+                alert(t.invalidAmount);
+                gapir(t.invalidAmount);
+                return;
+            }
+
+            balance += val;
+            updateDisplay();
+            const msg = `${val} ${t.currency} ${t.addedMsg}`;
+            gapir(msg);
+            document.getElementById('amount').value = '';
+        }
+
+        function spendMoney() {
+            const t = translations[currentLang];
+            const val = parseFloat(document.getElementById('amount').value);
+
+            if (isNaN(val) || val <= 0) {
+                alert(t.invalidAmount);
+                gapir(t.invalidAmount);
+                return;
+            }
+
+            if (val > balance) {
+                alert(t.notEnough);
+                gapir(t.notEnough);
+                return;
+            }
+
+            balance -= val;
+            updateDisplay();
+            const msg = `${val} ${t.currency} ${t.spentMsg}`;
+            gapir(msg);
+            document.getElementById('amount').value = '';
+        }
+
+        function resetSavings() {
+            const t = translations[currentLang];
+            balance = 0;
+            updateDisplay();
+            gapir(t.clearedMsg);
+        }
+    </script>
+</body>
+</html>
